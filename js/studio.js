@@ -1,20 +1,21 @@
 /* =========================================================
-   Code & File Studio + Mini Game Arcade (dougu.box / dougu.box.pro 共通)
+   Code & File Studio + Mini Game Arcade (Dougubako.MASTER 共通)
    ========================================================= */
 
 // 2. CODE & FILE STUDIO
 (function initEditorStudio() {
   const TEMPLATES = {
-    html: `<!DOCTYPE html>\n<html lang="ja">\n<head>\n  <meta charset="UTF-8">\n  <link rel="stylesheet" href="style.css">\n</head>\n<body>\n  <div class="box">\n    <h1>Hello dougu.box!</h1>\n    <button id="btn">クリックしてテスト</button>\n    <p id="out"></p>\n  </div>\n  <script src="script.js"></script>\n</body>\n</html>`,
+    html: `<!DOCTYPE html>\n<html lang="ja">\n<head>\n  <meta charset="UTF-8">\n  <link rel="stylesheet" href="style.css">\n</head>\n<body>\n  <div class="box">\n    <h1>Hello Dougubako.MASTER!</h1>\n    <button id="btn">クリックしてテスト</button>\n    <p id="out"></p>\n  </div>\n  <script src="script.js"></script>\n</body>\n</html>`,
     css: `body {\n  font-family: sans-serif;\n  display: grid;\n  place-items: center;\n  min-height: 90vh;\n  background: #f8fafc;\n}\n.box {\n  background: #fff;\n  padding: 24px;\n  border-radius: 12px;\n  box-shadow: 0 8px 20px rgba(0,0,0,0.08);\n  text-align: center;\n}\nbutton {\n  padding: 8px 16px;\n  background: #3b82f6;\n  color: #fff;\n  border: none;\n  border-radius: 6px;\n  cursor: pointer;\n}`,
     js: `console.log("script.js が読み込まれました");\nconst btn = document.getElementById("btn");\nif (btn) {\n  btn.addEventListener("click", () => {\n    const now = new Date().toLocaleTimeString();\n    document.getElementById("out").textContent = "実行時刻: " + now;\n    console.log("Button clicked at", now);\n  });\n}`,
-    py: `def greet(name: str) -> str:\n    return f"Hello, {name}!"\n\nif __name__ == "__main__":\n    for i in range(3):\n        print(i, greet("dougu.box"))`,
+    py: `def greet(name: str) -> str:\n    return f"Hello, {name}!"\n\nif __name__ == "__main__":\n    for i in range(3):\n        print(i, greet("Dougubako.MASTER"))`,
     cpp: `#include <iostream>\n#include <vector>\n\nint main() {\n    std::vector<int> nums = {1, 2, 3, 4, 5};\n    for (int n : nums) {\n        std::cout << "Value: " << n << std::endl;\n    }\n    return 0;\n}`,
     txt: `テキストファイルサンプル\n作成日: ${new Date().toLocaleDateString()}`,
-    json: `{\n  "app": "dougu.box",\n  "version": "1.0.0"\n}`
+    json: `{\n  "app": "Dougubako.MASTER",\n  "version": "1.0.0"\n}`
   };
 
-  let files = JSON.parse(localStorage.getItem('dougubox_files') || 'null') || [
+  const FILES_KEY = 'dougubako_master_files';
+  let files = JSON.parse(localStorage.getItem(FILES_KEY) || 'null') || [
     { id: 'f1', name: 'index.html', content: TEMPLATES.html },
     { id: 'f2', name: 'style.css', content: TEMPLATES.css },
     { id: 'f3', name: 'script.js', content: TEMPLATES.js },
@@ -32,7 +33,7 @@
   const logBox = document.getElementById('ed-console-log');
   const logCnt = document.getElementById('ed-console-count');
 
-  function saveFiles() { localStorage.setItem('dougubox_files', JSON.stringify(files)); }
+  function saveFiles() { localStorage.setItem(FILES_KEY, JSON.stringify(files)); }
   function currentFile() { return files.find(f => f.id === activeId); }
 
   function renderFileList() {
@@ -71,13 +72,13 @@
   }
 
   window.addEventListener('message', e => {
-    if (e.data && e.data.__dougubox_console) appendLog(e.data.level, e.data.args);
+    if (e.data && e.data.__dougubako_console) appendLog(e.data.level, e.data.args);
   });
 
   const HOOK_SCRIPT = `<script>
     (function(){
       const send = (level, args) => parent.postMessage({
-        __dougubox_console: true, level,
+        __dougubako_console: true, level,
         args: Array.from(args).map(a => typeof a === 'object' ? JSON.stringify(a) : String(a))
       }, '*');
       ['log','warn','error'].forEach(lv => {
@@ -330,7 +331,7 @@
   });
 
   // Typing
-  const T_WORDS = ['function','const','return','async','await','promise','browser','github','cloudflare','worker','canvas','array','object','filter','reduce','import','export','module','server','client','deploy','static','margin','border','radius','shadow','gradient','crypto','random','secret'];
+  const T_WORDS = ['function','const','return','async','await','promise','browser','github','canvas','array','object','filter','reduce','import','export','module','server','client','deploy','static','margin','border','radius','shadow','gradient','crypto','random','secret','local','storage'];
   let tList = [], tIdx = 0, tCorrect = 0, tTotal = 0, tTime = 30, tTimer = null;
   const tPrompt = document.getElementById('type-prompt'), tInput = document.getElementById('type-input');
   function renderTyping() {

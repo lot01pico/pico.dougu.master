@@ -1,26 +1,18 @@
 /* =========================================================
-   dougu.box (一般公開版) - ローカル専用複数メモ帳（クラウド保存不可）
+   Dougubako.MASTER - ローカル専用複数メモ帳（クラウド保存機能なし）
    ========================================================= */
 (function initBoxMemo() {
-  document.title = 'dougu.box — 多機能オールインワンツール箱';
+  document.title = 'Dougubako.MASTER — 多機能オールインワンツール箱';
   const footer = document.getElementById('site-footer');
   if (footer) {
     footer.className = 'site-footer';
-    footer.innerHTML = '🧰 <strong>dougu.box</strong> — Public Edition（メモデータはご利用のブラウザ内にのみ保存されます）';
+    footer.innerHTML = '🧰 <strong>Dougubako.MASTER</strong> — Local Edition（メモデータはご利用のブラウザ内にのみ保存されます）';
   }
 
   const root = document.getElementById('memo-app-root');
   if (!root) return;
 
   root.innerHTML = `
-    <div class="section-header">
-      <div>
-        <h1>📝 メモ帳（ローカル保存専用）</h1>
-        <p class="subtitle">お使いのブラウザ内に自動保存されます（※ 一般公開版のためクラウド保存はできません）</p>
-      </div>
-      <button class="btn btn-primary" id="memo-add-btn">＋ メモを追加</button>
-    </div>
-
     <div class="memo-quick-tabs" id="memo-quick-tabs"></div>
 
     <div class="memo-layout">
@@ -40,14 +32,15 @@
         <textarea id="memo-body" class="memo-textarea" placeholder="ここにメモを入力（ブラウザ内に自動保存）..."></textarea>
         <div id="memo-markdown-view" class="memo-markdown-view hidden"></div>
         <div class="editor-meta">
-          <span id="memo-status">💾 ローカル保存済み（クラウド保存不可）</span>
+          <span id="memo-status">💾 ローカル保存済み（クラウド保存機能なし）</span>
           <span id="memo-updated">-</span>
         </div>
       </div>
     </div>
   `;
 
-  let memos = JSON.parse(localStorage.getItem('dougubox_memos') || 'null') || [
+  const STORAGE_KEY = 'dougubako_master_memos';
+  let memos = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || [
     { id: 'm1', title: 'メモ1', body: 'ここにメモ1の内容を書けます。', updatedAt: new Date().toISOString() },
     { id: 'm2', title: 'メモ2', body: '', updatedAt: new Date().toISOString() },
     { id: 'm3', title: 'メモ3', body: '', updatedAt: new Date().toISOString() }
@@ -63,7 +56,7 @@
   const updEl = document.getElementById('memo-updated');
   const searchIn = document.getElementById('memo-search');
 
-  function saveLocal() { localStorage.setItem('dougubox_memos', JSON.stringify(memos)); }
+  function saveLocal() { localStorage.setItem(STORAGE_KEY, JSON.stringify(memos)); }
 
   function simpleMarkdown(md) {
     return md
@@ -123,10 +116,13 @@
   bodyIn.addEventListener('input', updateActive);
   searchIn.addEventListener('input', renderNav);
 
-  document.getElementById('memo-add-btn').addEventListener('click', () => {
-    const nm = { id: 'm' + Date.now(), title: `メモ${memos.length + 1}`, body: '', updatedAt: new Date().toISOString() };
-    memos.push(nm); activeId = nm.id; saveLocal(); loadMemo();
-  });
+  const addBtn = document.getElementById('memo-new-btn') || document.getElementById('memo-add-btn');
+  if (addBtn) {
+    addBtn.addEventListener('click', () => {
+      const nm = { id: 'm' + Date.now(), title: `メモ${memos.length + 1}`, body: '', updatedAt: new Date().toISOString() };
+      memos.push(nm); activeId = nm.id; saveLocal(); loadMemo();
+    });
+  }
 
   document.getElementById('memo-delete-btn').addEventListener('click', () => {
     if (memos.length <= 1) return showToast('最後のメモは削除できません');

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dougubako master pro — 多機能オールインワンツール箱</title>
+  <title>Dougubako.MASTER — 多機能オールインワンツール箱</title>
   <link rel="stylesheet" href="style.css" />
   <!-- QR Code Styling Library -->
   <script src="https://cdn.jsdelivr.net/npm/qr-code-styling@1.6.0/lib/qr-code-styling.js"></script>
@@ -13,7 +13,7 @@
     <!-- Mobile Header -->
     <header class="mobile-header">
       <button id="mobile-menu-btn" class="icon-btn" aria-label="メニューを開く">☰</button>
-      <div class="brand-title">🧰 Dougubako <span>master pro</span></div>
+      <div class="brand-title">🧰 Dougubako.<span>MASTER</span></div>
       <button id="theme-toggle-mobile" class="icon-btn" aria-label="テーマ切替">🌓</button>
     </header>
 
@@ -24,7 +24,7 @@
           <div class="brand-logo">🧰</div>
           <div>
             <div class="brand-name">Dougubako</div>
-            <div class="brand-sub">MASTER PRO</div>
+            <div class="brand-sub">MASTER</div>
           </div>
         </div>
         <button id="theme-toggle" class="icon-btn" title="ダーク/ライト切替">🌓</button>
@@ -39,14 +39,14 @@
         <div class="nav-group-label">計算 & セキュリティ</div>
         <button class="nav-item" data-tool="converter">⚖️ 単位 & 進数変換</button>
         <button class="nav-item" data-tool="password">🔐 パスワード生成</button>
-        <div class="nav-group-label">クラウド & ツール</div>
-        <button class="nav-item" data-tool="memo">☁️ Cloudflareメモ帳</button>
+        <div class="nav-group-label">ローカル保存 & ツール</div>
+        <button class="nav-item" data-tool="memo">📝 メモ帳（ローカル）</button>
         <button class="nav-item" data-tool="utils">🛠️ その他便利ツール</button>
         <button class="nav-item" data-tool="games">🎮 ミニゲーム</button>
       </nav>
 
       <div class="sidebar-footer">
-        <div class="status-pill"><span class="dot"></span> Static / GitHub Pages Ready</div>
+        <div class="status-pill"><span class="dot"></span> Static / Local Storage Ready</div>
       </div>
     </aside>
 
@@ -58,7 +58,7 @@
       <section id="tool-dashboard" class="tool-section active">
         <div class="section-header">
           <div>
-            <h1>Dougubako master pro</h1>
+            <h1>Dougubako.MASTER</h1>
             <p class="subtitle">開発・デザイン・計算・メモ・息抜きまで完結するブラウザ常駐型ツールボックス</p>
           </div>
         </div>
@@ -89,9 +89,9 @@
             <p>HEX/RGB/HSL/HSV/CMYK変換、配色生成、グラデ作成、WCAGコントラスト判定。</p>
           </div>
           <div class="dash-card" data-jump="memo">
-            <div class="dash-icon">☁️</div>
-            <h3>Cloudflareメモ帳</h3>
-            <p>ローカル自動保存＆Cloudflare Workers KV（無料枠）へのクラウド同期。</p>
+            <div class="dash-icon">📝</div>
+            <h3>ローカルメモ帳</h3>
+            <p>ブラウザ（localStorage）へ自動保存するメモ帳（クラウド保存機能はありません）。</p>
           </div>
           <div class="dash-card" data-jump="utils">
             <div class="dash-icon">🛠️</div>
@@ -153,7 +153,7 @@
               </div>
               <div class="form-row">
                 <div><label>メール</label><input type="email" id="qr-vc-email" placeholder="taro@example.com" /></div>
-                <div><label>会社 / 組織</label><input type="text" id="qr-vc-org" placeholder="Dougubako Inc." /></div>
+                <div><label>会社 / 組織</label><input type="text" id="qr-vc-org" placeholder="Dougubako.MASTER" /></div>
               </div>
             </div>
 
@@ -552,60 +552,39 @@
         </div>
       </section>
 
-      <!-- 6. Cloudflare Memo Sync -->
+      <!-- 6. Local Memo -->
       <section id="tool-memo" class="tool-section">
         <div class="section-header">
           <div>
-            <h1>☁️ Cloudflare クラウドメモ帳</h1>
-            <p class="subtitle">ローカル自動保存 ＋ Cloudflare Workers KV（無料プラン）へ同期</p>
+            <h1>📝 メモ帳（ローカル保存専用）</h1>
+            <p class="subtitle">お使いのブラウザ内に自動保存されます（クラウド保存機能はありません）</p>
           </div>
           <div class="btn-group">
-            <button class="btn btn-primary" id="memo-sync-push">☁️ クラウドへ保存</button>
-            <button class="btn btn-secondary" id="memo-sync-pull">🔄 クラウドから読込</button>
-            <button class="btn btn-ghost" id="memo-cfg-toggle">⚙️ Cloudflare設定</button>
+            <button class="btn btn-primary" id="memo-new-btn">＋ 新規メモ</button>
           </div>
         </div>
 
-        <!-- Cloudflare Config Panel -->
-        <div id="memo-cfg-panel" class="card mb-1 hidden">
-          <h3>Cloudflare Workers + KV 設定（無料プラン対応）</h3>
-          <p class="hint-text">付属の <code>cloudflare-worker.js</code> をCloudflare Workersへデプロイし、KVバインディング <code>MEMO_KV</code> と環境変数 <code>AUTH_SECRET</code> を設定してください。</p>
-          <div class="form-row mt-1">
-            <div>
-              <label>Worker URL</label>
-              <input type="url" id="cf-worker-url" placeholder="https://my-memo.username.workers.dev" />
+        <div id="memo-app-root">
+          <div class="memo-layout">
+            <div class="card memo-list-pane">
+              <div class="flex-between mb-1">
+                <input type="text" id="memo-search" placeholder="メモを検索..." />
+              </div>
+              <ul id="memo-list" class="file-list"></ul>
             </div>
-            <div>
-              <label>認証シークレット (合言葉)</label>
-              <input type="password" id="cf-worker-secret" placeholder="your-secret-password" />
-            </div>
-          </div>
-          <div class="btn-group mt-1">
-            <button class="btn btn-primary" id="cf-save-cfg">設定を保存 & 接続テスト</button>
-            <button class="btn btn-secondary" id="cf-copy-worker-code">Worker用コードをコピー</button>
-          </div>
-        </div>
 
-        <div class="memo-layout">
-          <div class="card memo-list-pane">
-            <div class="flex-between mb-1">
-              <input type="text" id="memo-search" placeholder="メモを検索..." />
-              <button class="btn btn-sm btn-primary" id="memo-new-btn">＋</button>
-            </div>
-            <ul id="memo-list" class="file-list"></ul>
-          </div>
-
-          <div class="card memo-editor-pane">
-            <div class="editor-toolbar">
-              <input type="text" id="memo-title" class="filename-input" placeholder="メモのタイトル" />
-              <button class="btn btn-sm btn-secondary" id="memo-preview-toggle">👁️ プレビュー</button>
-              <button class="btn btn-sm btn-danger" id="memo-delete-btn">削除</button>
-            </div>
-            <textarea id="memo-body" class="memo-textarea" placeholder="ここにメモを入力（Markdown簡易表示対応・自動ローカル保存）..."></textarea>
-            <div id="memo-markdown-view" class="memo-markdown-view hidden"></div>
-            <div class="editor-meta">
-              <span id="memo-status">ローカル保存済み</span>
-              <span id="memo-updated">-</span>
+            <div class="card memo-editor-pane">
+              <div class="editor-toolbar">
+                <input type="text" id="memo-title" class="filename-input" placeholder="メモのタイトル" />
+                <button class="btn btn-sm btn-secondary" id="memo-preview-toggle">👁️ プレビュー</button>
+                <button class="btn btn-sm btn-danger" id="memo-delete-btn">削除</button>
+              </div>
+              <textarea id="memo-body" class="memo-textarea" placeholder="ここにメモを入力（Markdown簡易表示対応・ローカル自動保存）..."></textarea>
+              <div id="memo-markdown-view" class="memo-markdown-view hidden"></div>
+              <div class="editor-meta">
+                <span id="memo-status">💾 ローカル保存済み（クラウド保存なし）</span>
+                <span id="memo-updated">-</span>
+              </div>
             </div>
           </div>
         </div>
@@ -767,6 +746,10 @@
           </div>
         </div>
       </section>
+
+      <footer id="site-footer" class="site-footer">
+        🧰 <strong>Dougubako.MASTER</strong> — Local Edition（メモ・設定はご利用のブラウザ内にのみ保存されます）
+      </footer>
     </main>
   </div>
 
@@ -774,5 +757,6 @@
 
   <script src="js/main.js"></script>
   <script src="js/studio.js"></script>
+  <script src="js/memo-box.js"></script>
 </body>
 </html>
