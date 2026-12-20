@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dougubako master pro — 多機能オールインワンツール箱</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- QR Code Styling Library -->
+  <script src="https://cdn.jsdelivr.net/npm/qr-code-styling@1.6.0/lib/qr-code-styling.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile Header -->
+    <header class="mobile-header">
+      <button id="mobile-menu-btn" class="icon-btn" aria-label="メニューを開く">☰</button>
+      <div class="brand-title">🧰 Dougubako <span>master pro</span></div>
+      <button id="theme-toggle-mobile" class="icon-btn" aria-label="テーマ切替">🌓</button>
+    </header>
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand">
+          <div class="brand-logo">🧰</div>
+          <div>
+            <div class="brand-name">Dougubako</div>
+            <div class="brand-sub">MASTER PRO</div>
+          </div>
+        </div>
+        <button id="theme-toggle" class="icon-btn" title="ダーク/ライト切替">🌓</button>
+      </div>
+
+      <nav class="nav-list">
+        <button class="nav-item active" data-tool="dashboard">🏠 ダッシュボード</button>
+        <div class="nav-group-label">クリエイティブ & 開発</div>
+        <button class="nav-item" data-tool="qr">📱 高機能QR作成</button>
+        <button class="nav-item" data-tool="editor">💻 ファイル作成 & 実行</button>
+        <button class="nav-item" data-tool="color">🎨 カラーパレット</button>
+        <div class="nav-group-label">計算 & セキュリティ</div>
+        <button class="nav-item" data-tool="converter">⚖️ 単位 & 進数変換</button>
+        <button class="nav-item" data-tool="password">🔐 パスワード生成</button>
+        <div class="nav-group-label">クラウド & ツール</div>
+        <button class="nav-item" data-tool="memo">☁️ Cloudflareメモ帳</button>
+        <button class="nav-item" data-tool="utils">🛠️ その他便利ツール</button>
+        <button class="nav-item" data-tool="games">🎮 ミニゲーム</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="status-pill"><span class="dot"></span> Static / GitHub Pages Ready</div>
+      </div>
+    </aside>
+
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- 0. Dashboard -->
+      <section id="tool-dashboard" class="tool-section active">
+        <div class="section-header">
+          <div>
+            <h1>Dougubako master pro</h1>
+            <p class="subtitle">開発・デザイン・計算・メモ・息抜きまで完結するブラウザ常駐型ツールボックス</p>
+          </div>
+        </div>
+        <div class="dashboard-grid">
+          <div class="dash-card" data-jump="qr">
+            <div class="dash-icon">📱</div>
+            <h3>高機能QRコード作成</h3>
+            <p>ドット形状・グラデ・背景透過・ロゴ埋め込み・Wi-Fi/連絡先テンプレート対応。</p>
+          </div>
+          <div class="dash-card" data-jump="editor">
+            <div class="dash-icon">💻</div>
+            <h3>ファイル作成 & 実行</h3>
+            <p>HTML/CSS/JS/Python/C++/TXTを作成・保存。HTML/CSS/JSは即座に実行可能。</p>
+          </div>
+          <div class="dash-card" data-jump="converter">
+            <div class="dash-icon">⚖️</div>
+            <h3>超多機能 単位変換</h3>
+            <p>13カテゴリ＋料理計量＋尺貫法＋2/8/10/16進数のリアルタイム変換。</p>
+          </div>
+          <div class="dash-card" data-jump="password">
+            <div class="dash-icon">🔐</div>
+            <h3>自動パスワード生成</h3>
+            <p>エントロピー解析・紛らわしい文字除外・パスフレーズ・一括生成。</p>
+          </div>
+          <div class="dash-card" data-jump="color">
+            <div class="dash-icon">🎨</div>
+            <h3>超多機能カラーパレット</h3>
+            <p>HEX/RGB/HSL/HSV/CMYK変換、配色生成、グラデ作成、WCAGコントラスト判定。</p>
+          </div>
+          <div class="dash-card" data-jump="memo">
+            <div class="dash-icon">☁️</div>
+            <h3>Cloudflareメモ帳</h3>
+            <p>ローカル自動保存＆Cloudflare Workers KV（無料枠）へのクラウド同期。</p>
+          </div>
+          <div class="dash-card" data-jump="utils">
+            <div class="dash-icon">🛠️</div>
+            <h3>その他便利ツール</h3>
+            <p>JSON整形、Base64/URL/JWT、正規表現、ハッシュ、文字数、ポモドーロ。</p>
+          </div>
+          <div class="dash-card" data-jump="games">
+            <div class="dash-icon">🎮</div>
+            <h3>ミニゲーム</h3>
+            <p>2048・スネークゲーム・タイピング速度テストでリフレッシュ。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 1. QR Code Studio -->
+      <section id="tool-qr" class="tool-section">
+        <div class="section-header">
+          <div>
+            <h1>📱 高機能QRコード作成</h1>
+            <p class="subtitle">自由な形状・グラデーション・透過・ロゴ画像埋め込みに対応</p>
+          </div>
+        </div>
+
+        <div class="grid-2-uneven">
+          <div class="card">
+            <div class="tabs-inline" id="qr-mode-tabs">
+              <button class="tab-btn active" data-qrmode="text">URL / テキスト</button>
+              <button class="tab-btn" data-qrmode="wifi">Wi-Fi</button>
+              <button class="tab-btn" data-qrmode="vcard">連絡先 (vCard)</button>
+              <button class="tab-btn" data-qrmode="email">メール</button>
+            </div>
+
+            <div id="qr-input-text" class="qr-mode-panel">
+              <label>テキストまたはURL</label>
+              <textarea id="qr-data" rows="3" placeholder="https://example.com">https://github.com/</textarea>
+            </div>
+
+            <div id="qr-input-wifi" class="qr-mode-panel hidden">
+              <div class="form-row">
+                <div><label>SSID (ネットワーク名)</label><input type="text" id="qr-wifi-ssid" placeholder="MyWiFi" /></div>
+                <div><label>暗号化</label>
+                  <select id="qr-wifi-enc">
+                    <option value="WPA">WPA/WPA2/WPA3</option>
+                    <option value="WEP">WEP</option>
+                    <option value="nopass">なし</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-row">
+                <div><label>パスワード</label><input type="text" id="qr-wifi-pass" placeholder="password123" /></div>
+                <div class="checkbox-wrap"><label><input type="checkbox" id="qr-wifi-hidden" /> ステルスSSID</label></div>
+              </div>
+            </div>
+
+            <div id="qr-input-vcard" class="qr-mode-panel hidden">
+              <div class="form-row">
+                <div><label>氏名</label><input type="text" id="qr-vc-name" placeholder="山田 太郎" /></div>
+                <div><label>電話番号</label><input type="text" id="qr-vc-tel" placeholder="090-1234-5678" /></div>
+              </div>
+              <div class="form-row">
+                <div><label>メール</label><input type="email" id="qr-vc-email" placeholder="taro@example.com" /></div>
+                <div><label>会社 / 組織</label><input type="text" id="qr-vc-org" placeholder="Dougubako Inc." /></div>
+              </div>
+            </div>
+
+            <div id="qr-input-email" class="qr-mode-panel hidden">
+              <label>宛先メールアドレス</label>
+              <input type="email" id="qr-mail-to" placeholder="contact@example.com" />
+              <div class="form-row mt-1">
+                <div><label>件名</label><input type="text" id="qr-mail-sub" placeholder="お問い合わせ" /></div>
+                <div><label>本文</label><input type="text" id="qr-mail-body" placeholder="こんにちは" /></div>
+              </div>
+            </div>
+
+            <hr class="divider" />
+
+            <div class="form-row-3">
+              <div>
+                <label>サイズ (<span id="qr-size-val">300</span>px)</label>
+                <input type="range" id="qr-size" min="160" max="800" step="10" value="300" />
+              </div>
+              <div>
+                <label>余白 (<span id="qr-margin-val">10</span>px)</label>
+                <input type="range" id="qr-margin" min="0" max="50" step="2" value="10" />
+              </div>
+              <div>
+                <label>誤り訂正レベル</label>
+                <select id="qr-ec">
+                  <option value="L">L (7%)</option>
+                  <option value="M">M (15%)</option>
+                  <option value="Q" selected>Q (25%)</option>
+                  <option value="H">H (30% ロゴ推奨)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row-3 mt-1">
+              <div>
+                <label>ドット形状</label>
+                <select id="qr-dot-type">
+                  <option value="square">四角 (Square)</option>
+                  <option value="rounded" selected>角丸 (Rounded)</option>
+                  <option value="dots">丸ドット (Dots)</option>
+                  <option value="classy">クラッシー</option>
+                  <option value="classy-rounded">クラッシー丸</option>
+                  <option value="extra-rounded">極丸 (Extra Rounded)</option>
+                </select>
+              </div>
+              <div>
+                <label>コーナー外枠</label>
+                <select id="qr-corner-sq">
+                  <option value="square">四角</option>
+                  <option value="dot">丸</option>
+                  <option value="extra-rounded" selected>角丸</option>
+                </select>
+              </div>
+              <div>
+                <label>コーナー中心</label>
+                <select id="qr-corner-dot">
+                  <option value="square">四角</option>
+                  <option value="dot" selected>丸ドット</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row mt-1">
+              <div>
+                <label>ドット配色タイプ</label>
+                <select id="qr-color-mode">
+                  <option value="single">単色</option>
+                  <option value="linear">線形グラデーション</option>
+                  <option value="radial">放射グラデーション</option>
+                </select>
+              </div>
+              <div>
+                <label>色1 / コーナー色</label>
+                <div class="color-pair">
+                  <input type="color" id="qr-color1" value="#3b82f6" title="ドット色1" />
+                  <input type="color" id="qr-color2" value="#8b5cf6" title="グラデ色2" />
+                  <input type="color" id="qr-corner-color" value="#1e40af" title="コーナー色" />
+                </div>
+              </div>
+            </div>
+
+            <div class="form-row mt-1">
+              <div>
+                <label>グラデ角度 (<span id="qr-grad-rot-val">45</span>°)</label>
+                <input type="range" id="qr-grad-rot" min="0" max="360" value="45" />
+              </div>
+              <div>
+                <label>背景色 & 透過</label>
+                <div class="inline-flex">
+                  <input type="color" id="qr-bg-color" value="#ffffff" />
+                  <label class="checkbox-inline"><input type="checkbox" id="qr-bg-trans" /> 背景透過</label>
+                </div>
+              </div>
+            </div>
+
+            <hr class="divider" />
+
+            <div class="form-row">
+              <div>
+                <label>中央ロゴ画像 (任意)</label>
+                <div class="inline-flex">
+                  <input type="file" id="qr-logo-file" accept="image/*" />
+                  <button id="qr-logo-clear" class="btn btn-sm btn-ghost">削除</button>
+                </div>
+              </div>
+              <div>
+                <label>ロゴサイズ (<span id="qr-logo-size-val">0.4</span>) / 余白 (<span id="qr-logo-margin-val">6</span>)</label>
+                <div class="inline-flex">
+                  <input type="range" id="qr-logo-size" min="0.1" max="0.5" step="0.05" value="0.4" />
+                  <input type="range" id="qr-logo-margin" min="0" max="20" step="1" value="6" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card qr-preview-card">
+            <h3>プレビュー</h3>
+            <div class="qr-canvas-box checker-bg" id="qr-canvas-container"></div>
+            <p class="hint-text" id="qr-error-msg"></p>
+            <div class="btn-group mt-1">
+              <button class="btn btn-primary" id="qr-dl-png">PNG保存</button>
+              <button class="btn btn-secondary" id="qr-dl-svg">SVG保存</button>
+              <button class="btn btn-secondary" id="qr-dl-jpeg">JPEG保存</button>
+              <button class="btn btn-ghost" id="qr-copy-img">画像コピー</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Code & File Studio -->
+      <section id="tool-editor" class="tool-section">
+        <div class="section-header">
+          <div>
+            <h1>💻 ファイル作成 & 実行スタジオ</h1>
+            <p class="subtitle">HTML/CSS/JS/Python/C++/TXT等を作成・PC保存。HTML/CSS/JSはその場で実行可能</p>
+          </div>
+          <div class="btn-group">
+            <button class="btn btn-primary" id="ed-run-btn">▶ 実行 / プレビュー</button>
+            <button class="btn btn-secondary" id="ed-download-btn">⬇ ファイル保存</button>
+            <label class="btn btn-ghost file-btn">📂 読込<input type="file" id="ed-import-file" hidden /></label>
+          </div>
+        </div>
+
+        <div class="editor-layout">
+          <div class="card editor-sidebar">
+            <div class="sidebar-top">
+              <strong>プロジェクトファイル</strong>
+              <button class="btn btn-sm btn-primary" id="ed-new-btn">＋ 新規</button>
+            </div>
+            <div class="new-file-templates">
+              <select id="ed-template-select">
+                <option value="html">HTML5 (.html)</option>
+                <option value="css">CSS (.css)</option>
+                <option value="js">JavaScript (.js)</option>
+                <option value="py">Python (.py)</option>
+                <option value="cpp">C++ (.cpp)</option>
+                <option value="txt">テキスト (.txt)</option>
+                <option value="json">JSON (.json)</option>
+              </select>
+              <button class="btn btn-sm btn-secondary" id="ed-add-tpl-btn">雛形作成</button>
+            </div>
+            <ul id="ed-file-list" class="file-list"></ul>
+          </div>
+
+          <div class="card editor-main">
+            <div class="editor-toolbar">
+              <input type="text" id="ed-filename" class="filename-input" placeholder="filename.html" />
+              <label class="checkbox-inline"><input type="checkbox" id="ed-autorun" checked /> 自動実行</label>
+              <button class="btn btn-sm btn-danger" id="ed-delete-btn">削除</button>
+            </div>
+            <textarea id="ed-code" class="code-textarea" spellcheck="false" placeholder="ここにコードやテキストを入力..."></textarea>
+            <div class="editor-meta">
+              <span id="ed-stats">0 行 / 0 文字</span>
+              <span>※ .html実行時は同プロジェクト内の .css / .js 参照を自動展開します</span>
+            </div>
+          </div>
+
+          <div class="card editor-output">
+            <div class="tabs-inline">
+              <button class="tab-btn active" data-edview="preview">🌐 プレビュー (HTML/CSS/JS)</button>
+              <button class="tab-btn" data-edview="console">🖥️ コンソール出力 <span id="ed-console-count" class="badge">0</span></button>
+            </div>
+            <div id="ed-preview-pane" class="ed-pane">
+              <iframe id="ed-iframe" sandbox="allow-scripts allow-modals allow-forms"></iframe>
+            </div>
+            <div id="ed-console-pane" class="ed-pane hidden">
+              <div class="console-header">
+                <span>JS Console Output</span>
+                <button class="btn btn-sm btn-ghost" id="ed-clear-console">クリア</button>
+              </div>
+              <div id="ed-console-log" class="console-log"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Mega Unit Converter -->
+      <section id="tool-converter" class="tool-section">
+        <div class="section-header">
+          <div>
+            <h1>⚖️ 超多機能 単位 & 進数変換</h1>
+            <p class="subtitle">科学単位・料理計量・尺貫法・2進/10進データ容量・進数変換まで一括対応</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="category-pills" id="conv-categories"></div>
+
+          <div id="conv-standard-panel">
+            <div class="conv-box">
+              <div class="conv-side">
+                <label>変換元</label>
+                <input type="number" id="conv-val-from" value="1" step="any" />
+                <select id="conv-unit-from"></select>
+              </div>
+              <button id="conv-swap-btn" class="btn btn-secondary swap-btn" title="入れ替え">⇄</button>
+              <div class="conv-side">
+                <label>変換先</label>
+                <input type="number" id="conv-val-to" step="any" />
+                <select id="conv-unit-to"></select>
+              </div>
+            </div>
+
+            <h3 class="mt-2">このカテゴリの全単位へ一括変換</h3>
+            <div id="conv-all-grid" class="conv-all-grid"></div>
+          </div>
+
+          <div id="conv-radix-panel" class="hidden">
+            <p class="hint-text mb-1">整数（BigInt対応）を2進数・8進数・10進数・16進数で相互変換します。</p>
+            <div class="form-row">
+              <div><label>10進数 (DEC)</label><input type="text" id="radix-10" value="255" /></div>
+              <div><label>16進数 (HEX)</label><input type="text" id="radix-16" value="FF" /></div>
+            </div>
+            <div class="form-row mt-1">
+              <div><label>2進数 (BIN)</label><input type="text" id="radix-2" value="11111111" /></div>
+              <div><label>8進数 (OCT)</label><input type="text" id="radix-8" value="377" /></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Password Forge -->
+      <section id="tool-password" class="tool-section">
+        <div class="section-header">
+          <div>
+            <h1>🔐 自動パスワード生成</h1>
+            <p class="subtitle">暗号学的乱数（crypto.getRandomValues）による安全なパスワード・パスフレーズ生成</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="tabs-inline" id="pw-mode-tabs">
+              <button class="tab-btn active" data-pwmode="random">ランダム文字列</button>
+              <button class="tab-btn" data-pwmode="phrase">パスフレーズ</button>
+            </div>
+
+            <div id="pw-opt-random">
+              <label>文字数: <strong id="pw-len-val">16</strong> 文字</label>
+              <input type="range" id="pw-len" min="4" max="128" value="16" />
+
+              <div class="checkbox-grid mt-1">
+                <label><input type="checkbox" id="pw-upper" checked /> 大文字 (A-Z)</label>
+                <label><input type="checkbox" id="pw-lower" checked /> 小文字 (a-z)</label>
+                <label><input type="checkbox" id="pw-num" checked /> 数字 (0-9)</label>
+                <label><input type="checkbox" id="pw-sym" checked /> 記号 (!@#$...)</label>
+                <label><input type="checkbox" id="pw-ambiguous" /> 紛らわしい文字除外 (0OIl1)</label>
+                <label><input type="checkbox" id="pw-strict" checked /> 各文字種を必ず1文字以上</label>
+              </div>
+              <div class="mt-1">
+                <label>使用記号セット</label>
+                <input type="text" id="pw-sym-chars" value="!@#$%^&*()-_=+[]{};:,.<>?" />
+              </div>
+            </div>
+
+            <div id="pw-opt-phrase" class="hidden">
+              <label>単語数: <strong id="pw-words-val">4</strong> 語</label>
+              <input type="range" id="pw-words" min="3" max="10" value="4" />
+              <div class="form-row mt-1">
+                <div>
+                  <label>区切り文字</label>
+                  <select id="pw-sep">
+                    <option value="-">ハイフン (-)</option>
+                    <option value="_">アンダースコア (_)</option>
+                    <option value=".">ドット (.)</option>
+                    <option value=" ">スペース</option>
+                  </select>
+                </div>
+                <div class="checkbox-wrap">
+                  <label><input type="checkbox" id="pw-phrase-num" checked /> 末尾に数字付与</label>
+                  <label><input type="checkbox" id="pw-phrase-cap" checked /> 単語の先頭を大文字</label>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-row mt-1">
+              <div>
+                <label>生成個数</label>
+                <select id="pw-count">
+                  <option value="1">1個</option>
+                  <option value="5">5個</option>
+                  <option value="10">10個</option>
+                </select>
+              </div>
+              <div class="align-end">
+                <button id="pw-gen-btn" class="btn btn-primary full-width">⚡ パスワード生成</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>生成結果</h3>
+            <div class="pw-main-output">
+              <input type="text" id="pw-result" readonly />
+              <button id="pw-copy-btn" class="btn btn-secondary">コピー</button>
+            </div>
+            <div class="strength-meter mt-1">
+              <div class="strength-bar-bg"><div id="pw-strength-bar" class="strength-bar"></div></div>
+              <div class="strength-info">
+                <span id="pw-strength-label">強度: -</span>
+                <span id="pw-entropy-label">エントロピー: - bits</span>
+              </div>
+            </div>
+            <div id="pw-bulk-list" class="bulk-list mt-1"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Color Studio Pro -->
+      <section id="tool-color" class="tool-section">
+        <div class="section-header">
+          <div>
+            <h1>🎨 超多機能カラーパレット</h1>
+            <p class="subtitle">色空間変換・調和色自動生成・グラデーション作成・WCAGコントラスト検証</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>カラーピッカー & 変換</h3>
+            <div class="color-picker-hero">
+              <input type="color" id="col-picker" value="#3b82f6" />
+              <div class="color-values">
+                <div><label>HEX</label><input type="text" id="col-hex" value="#3b82f6" /></div>
+                <div><label>RGB</label><input type="text" id="col-rgb" readonly /></div>
+                <div><label>HSL</label><input type="text" id="col-hsl" readonly /></div>
+                <div><label>HSV</label><input type="text" id="col-hsv" readonly /></div>
+                <div><label>CMYK</label><input type="text" id="col-cmyk" readonly /></div>
+              </div>
+            </div>
+            <div class="btn-group mt-1">
+              <button class="btn btn-primary" id="col-save-btn">＋ パレットに保存</button>
+              <button class="btn btn-secondary" id="col-random-btn">🎲 ランダム色</button>
+            </div>
+
+            <h3 class="mt-2">WCAG コントラスト比チェッカー</h3>
+            <div class="form-row">
+              <div><label>文字色</label><input type="color" id="wcag-fg" value="#ffffff" /></div>
+              <div><label>背景色</label><input type="color" id="wcag-bg" value="#3b82f6" /></div>
+            </div>
+            <div id="wcag-preview" class="wcag-preview mt-1">
+              <div>サンプルテキスト AaBbCc 123</div>
+              <div id="wcag-result" class="wcag-badges"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>配色ハーモニー</h3>
+            <div id="col-harmonies" class="harmonies-wrap"></div>
+
+            <hr class="divider" />
+            <h3>CSSグラデーション作成</h3>
+            <div class="form-row-3">
+              <div><label>色1</label><input type="color" id="grad-c1" value="#3b82f6" /></div>
+              <div><label>色2</label><input type="color" id="grad-c2" value="#ec4899" /></div>
+              <div><label>角度 (<span id="grad-deg-val">135</span>°)</label><input type="range" id="grad-deg" min="0" max="360" value="135" /></div>
+            </div>
+            <div id="grad-preview" class="grad-preview mt-1"></div>
+            <div class="pw-main-output mt-1">
+              <input type="text" id="grad-css" readonly />
+              <button class="btn btn-secondary" id="grad-copy-btn">コピー</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card mt-1">
+          <div class="flex-between">
+            <h3>マイ保存パレット</h3>
+            <div class="btn-group">
+              <button class="btn btn-sm btn-secondary" id="col-export-css">CSS変数コピー</button>
+              <button class="btn btn-sm btn-danger" id="col-clear-palette">全削除</button>
+            </div>
+          </div>
+          <div id="col-saved-list" class="saved-palette-grid mt-1"></div>
+        </div>
+      </section>
+
+      <!-- 6. Cloudflare Memo Sync -->
+      <section id="tool-memo" class="tool-section">
+        <div class="section-header">
+          <div>
+            <h1>☁️ Cloudflare クラウドメモ帳</h1>
+            <p class="subtitle">ローカル自動保存 ＋ Cloudflare Workers KV（無料プラン）へ同期</p>
+          </div>
+          <div class="btn-group">
+            <button class="btn btn-primary" id="memo-sync-push">☁️ クラウドへ保存</button>
+            <button class="btn btn-secondary" id="memo-sync-pull">🔄 クラウドから読込</button>
+            <button class="btn btn-ghost" id="memo-cfg-toggle">⚙️ Cloudflare設定</button>
+          </div>
+        </div>
+
+        <!-- Cloudflare Config Panel -->
+        <div id="memo-cfg-panel" class="card mb-1 hidden">
+          <h3>Cloudflare Workers + KV 設定（無料プラン対応）</h3>
+          <p class="hint-text">付属の <code>cloudflare-worker.js</code> をCloudflare Workersへデプロイし、KVバインディング <code>MEMO_KV</code> と環境変数 <code>AUTH_SECRET</code> を設定してください。</p>
+          <div class="form-row mt-1">
+            <div>
+              <label>Worker URL</label>
+              <input type="url" id="cf-worker-url" placeholder="https://my-memo.username.workers.dev" />
+            </div>
+            <div>
+              <label>認証シークレット (合言葉)</label>
+              <input type="password" id="cf-worker-secret" placeholder="your-secret-password" />
+            </div>
+          </div>
+          <div class="btn-group mt-1">
+            <button class="btn btn-primary" id="cf-save-cfg">設定を保存 & 接続テスト</button>
+            <button class="btn btn-secondary" id="cf-copy-worker-code">Worker用コードをコピー</button>
+          </div>
+        </div>
+
+        <div class="memo-layout">
+          <div class="card memo-list-pane">
+            <div class="flex-between mb-1">
+              <input type="text" id="memo-search" placeholder="メモを検索..." />
+              <button class="btn btn-sm btn-primary" id="memo-new-btn">＋</button>
+            </div>
+            <ul id="memo-list" class="file-list"></ul>
+          </div>
+
+          <div class="card memo-editor-pane">
+            <div class="editor-toolbar">
+              <input type="text" id="memo-title" class="filename-input" placeholder="メモのタイトル" />
+              <button class="btn btn-sm btn-secondary" id="memo-preview-toggle">👁️ プレビュー</button>
+              <button class="btn btn-sm btn-danger" id="memo-delete-btn">削除</button>
+            </div>
+            <textarea id="memo-body" class="memo-textarea" placeholder="ここにメモを入力（Markdown簡易表示対応・自動ローカル保存）..."></textarea>
+            <div id="memo-markdown-view" class="memo-markdown-view hidden"></div>
+            <div class="editor-meta">
+              <span id="memo-status">ローカル保存済み</span>
+              <span id="memo-updated">-</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Mini Games -->
+      <section id="tool-games" class="tool-section">
+        <div class="section-header">
+          <div>
+            <h1>🎮 ミニゲームアーケード</h1>
+            <p class="subtitle">息抜きにサクッと遊べるブラウザゲーム（ハイスコア自動保存）</p>
+          </div>
+          <div class="tabs-inline" id="game-tabs">
+            <button class="tab-btn active" data-game="2048">🔢 2048</button>
+            <button class="tab-btn" data-game="snake">🐍 スネーク</button>
+            <button class="tab-btn" data-game="typing">⌨️ タイピング</button>
+          </div>
+        </div>
+
+        <!-- 2048 -->
+        <div id="game-pane-2048" class="card game-pane">
+          <div class="game-hud">
+            <div>スコア: <strong id="g2048-score">0</strong></div>
+            <div>ベスト: <strong id="g2048-best">0</strong></div>
+            <button class="btn btn-sm btn-primary" id="g2048-restart">リスタート</button>
+          </div>
+          <div id="g2048-board" class="g2048-board"></div>
+          <p class="hint-text center-text mt-1">矢印キー / WASD / スワイプで操作</p>
+        </div>
+
+        <!-- Snake -->
+        <div id="game-pane-snake" class="card game-pane hidden">
+          <div class="game-hud">
+            <div>スコア: <strong id="snake-score">0</strong></div>
+            <div>ベスト: <strong id="snake-best">0</strong></div>
+            <label class="checkbox-inline"><input type="checkbox" id="snake-wrap" checked /> 壁ワープ</label>
+            <button class="btn btn-sm btn-primary" id="snake-start">スタート / リセット</button>
+          </div>
+          <div class="center-wrap">
+            <canvas id="snake-canvas" width="360" height="360"></canvas>
+            <div class="dpad mt-1">
+              <button class="btn btn-secondary" data-dir="up">▲</button>
+              <div class="dpad-mid">
+                <button class="btn btn-secondary" data-dir="left">◀</button>
+                <button class="btn btn-secondary" data-dir="down">▼</button>
+                <button class="btn btn-secondary" data-dir="right">▶</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Typing -->
+        <div id="game-pane-typing" class="card game-pane hidden">
+          <div class="game-hud">
+            <div>WPM: <strong id="type-wpm">0</strong></div>
+            <div>正確率: <strong id="type-acc">100%</strong></div>
+            <div>残り時間: <strong id="type-time">30</strong>秒</div>
+            <button class="btn btn-sm btn-primary" id="type-start">スタート</button>
+          </div>
+          <div id="type-prompt" class="type-prompt">「スタート」を押してタイピングを開始！</div>
+          <input type="text" id="type-input" class="type-input" placeholder="表示された単語を入力してSpaceまたはEnter..." disabled />
+        </div>
+      </section>
+
+      <!-- 8. Utility Belt -->
+      <section id="tool-utils" class="tool-section">
+        <div class="section-header">
+          <div>
+            <h1>🛠️ その他便利ツール</h1>
+            <p class="subtitle">日々の作業・開発を加速するユーティリティ集</p>
+          </div>
+          <div class="tabs-inline" id="util-tabs">
+            <button class="tab-btn active" data-util="json">JSON整形</button>
+            <button class="tab-btn" data-util="encode">エンコード/JWT</button>
+            <button class="tab-btn" data-util="text">文字数・テキスト加工</button>
+            <button class="tab-btn" data-util="regex">正規表現</button>
+            <button class="tab-btn" data-util="crypto">UUID & ハッシュ</button>
+            <button class="tab-btn" data-util="timer">ポモドーロタイマー</button>
+          </div>
+        </div>
+
+        <!-- JSON -->
+        <div id="util-pane-json" class="card util-pane">
+          <div class="btn-group mb-1">
+            <button class="btn btn-primary" id="json-format">整形 (Pretty)</button>
+            <button class="btn btn-secondary" id="json-minify">圧縮 (Minify)</button>
+            <button class="btn btn-ghost" id="json-copy">結果コピー</button>
+          </div>
+          <textarea id="json-input" rows="12" class="code-textarea" placeholder='{"hello":"world","nums":[1,2,3]}'></textarea>
+          <div id="json-status" class="hint-text mt-1"></div>
+        </div>
+
+        <!-- Encode / JWT -->
+        <div id="util-pane-encode" class="card util-pane hidden">
+          <label>入力テキスト / JWT</label>
+          <textarea id="enc-input" rows="4" placeholder="変換したい文字列やJWTトークンを入力..."></textarea>
+          <div class="btn-group mt-1 mb-1">
+            <button class="btn btn-primary" id="enc-b64-e">Base64 エンコード</button>
+            <button class="btn btn-secondary" id="enc-b64-d">Base64 デコード</button>
+            <button class="btn btn-primary" id="enc-url-e">URL エンコード</button>
+            <button class="btn btn-secondary" id="enc-url-d">URL デコード</button>
+            <button class="btn btn-ghost" id="enc-jwt-d">JWT デコード</button>
+          </div>
+          <label>結果</label>
+          <textarea id="enc-output" rows="6" readonly></textarea>
+        </div>
+
+        <!-- Text Counter & Processor -->
+        <div id="util-pane-text" class="card util-pane hidden">
+          <div id="txt-stats-bar" class="stats-bar mb-1">文字数: 0 | 空白除き: 0 | 行数: 0 | 単語数: 0 | UTF-8 Bytes: 0</div>
+          <textarea id="txt-input" rows="8" placeholder="テキストを入力..."></textarea>
+          <div class="btn-group mt-1">
+            <button class="btn btn-sm btn-secondary" data-txtact="upper">大文字化</button>
+            <button class="btn btn-sm btn-secondary" data-txtact="lower">小文字化</button>
+            <button class="btn btn-sm btn-secondary" data-txtact="trim">前後空白除去</button>
+            <button class="btn btn-sm btn-secondary" data-txtact="dedupe">重複行削除</button>
+            <button class="btn btn-sm btn-secondary" data-txtact="sort">行ソート</button>
+            <button class="btn btn-sm btn-secondary" data-txtact="reverse">行反転</button>
+          </div>
+        </div>
+
+        <!-- Regex -->
+        <div id="util-pane-regex" class="card util-pane hidden">
+          <div class="form-row mb-1">
+            <div><label>正規表現パターン</label><input type="text" id="rx-pattern" value="\b[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-z]{2,}\b" /></div>
+            <div><label>フラグ</label><input type="text" id="rx-flags" value="gi" /></div>
+          </div>
+          <label>テスト対象文字列</label>
+          <textarea id="rx-text" rows="5">Contact us at support@dougubako.dev or admin@example.com for details.</textarea>
+          <label class="mt-1">マッチ結果 (<span id="rx-count">0</span> 件)</label>
+          <div id="rx-result" class="rx-result"></div>
+        </div>
+
+        <!-- UUID & Hash -->
+        <div id="util-pane-crypto" class="card util-pane hidden">
+          <div class="flex-between">
+            <h3>UUID v4 生成</h3>
+            <button class="btn btn-sm btn-primary" id="uuid-gen-btn">5個生成</button>
+          </div>
+          <textarea id="uuid-out" rows="5" readonly class="mt-1"></textarea>
+          <hr class="divider" />
+          <h3>SHA ハッシュ生成 (Web Crypto API)</h3>
+          <input type="text" id="hash-in" placeholder="ハッシュ化する文字列..." />
+          <div class="hash-results mt-1">
+            <div><strong>SHA-1:</strong> <code id="hash-sha1">-</code></div>
+            <div><strong>SHA-256:</strong> <code id="hash-sha256">-</code></div>
+            <div><strong>SHA-512:</strong> <code id="hash-sha512">-</code></div>
+          </div>
+        </div>
+
+        <!-- Timer -->
+        <div id="util-pane-timer" class="card util-pane hidden center-text">
+          <div class="timer-display" id="timer-display">25:00</div>
+          <div class="btn-group center-justify mt-1">
+            <button class="btn btn-primary" id="timer-start">開始 / 一時停止</button>
+            <button class="btn btn-secondary" id="timer-pomo">ポモドーロ (25分)</button>
+            <button class="btn btn-secondary" id="timer-break">休憩 (5分)</button>
+            <button class="btn btn-ghost" id="timer-reset">リセット</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="js/main.js"></script>
+  <script src="js/studio.js"></script>
+</body>
+</html>
